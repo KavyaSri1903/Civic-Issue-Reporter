@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Civic Issue Reporter - Citizen Portal</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🏛️ Civic Issue Reporter</h1>
+            <p>Secure, AI-powered civic issue reporting</p>
+        </header>
+
+        <!-- Authentication Section -->
+        <div id="authSection" class="auth-section">
+            <div class="auth-form">
+                <button id="verifyAadhaarBtn" class="<!DOCTYPE html>" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Civic Issue Reporter - Citizen Portal</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🏛️ Civic Issue Reporter</h1>
+            <p>Report civic issues in your community</p>
+        </header>
+
+        <!-- Warning Box -->
+        <div class="warning-box">
+            <div class="warning-icon">⚠️</div>
+            <div class="warning-content">
+                <strong>Before you report:</strong>
+                <p>Please ensure this is a genuine public civic issue. Private property issues, personal disputes, or problems you can resolve yourself should not be reported through this system.</p>
+            </div>
+        </div>
+
+        <!-- Report Form -->
+        <div class="form-section">
+            <h2>Submit New Report</h2>
+            <form id="reportForm" enctype="multipart/form-data">
+                <div class="form-group">
+                    <label for="name">Full Name *</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number *</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="title">Issue Title *</label>
+                    <input type="text" id="title" name="title" placeholder="Brief description of the issue" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Category *</label>
+                    <select id="category" name="category" required>
+                        <option value="">Select a category</option>
+                        <option value="roads">Roads & Transportation</option>
+                        <option value="water">Water Supply</option>
+                        <option value="electricity">Electricity</option>
+                        <option value="garbage">Garbage Collection</option>
+                        <option value="streetlights">Street Lights</option>
+                        <option value="drainage">Drainage & Sewerage</option>
+                        <option value="parks">Parks & Recreation</option>
+                        <option value="safety">Public Safety</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Detailed Description *</label>
+                    <textarea id="description" name="description" rows="4" placeholder="Provide detailed information about the issue..." required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="image">Upload Image (Optional)</label>
+                    <input type="file" id="image" name="image" accept="image/*">
+                    <small>Maximum file size: 5MB</small>
+                </div>
+
+                <div class="form-group location-group">
+                    <label>Location</label>
+                    <div class="location-inputs">
+                        <input type="number" id="latitude" name="latitude" placeholder="Latitude" step="any" readonly>
+                        <input type="number" id="longitude" name="longitude" placeholder="Longitude" step="any" readonly>
+                        <button type="button" id="getLocationBtn" class="location-btn">
+                            📍 Get Current Location
+                        </button>
+                    </div>
+                    <small id="locationStatus" class="location-status"></small>
+                </div>
+
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    Submit Report
+                </button>
+            </form>
+        </div>
+
+        <!-- Recent Reports -->
+        <div class="reports-section">
+            <h2>Recent Reports</h2>
+            <div class="filter-controls">
+                <select id="categoryFilter">
+                    <option value="">All Categories</option>
+                    <option value="roads">Roads & Transportation</option>
+                    <option value="water">Water Supply</option>
+                    <option value="electricity">Electricity</option>
+                    <option value="garbage">Garbage Collection</option>
+                    <option value="streetlights">Street Lights</option>
+                    <option value="drainage">Drainage & Sewerage</option>
+                    <option value="parks">Parks & Recreation</option>
+                    <option value="safety">Public Safety</option>
+                    <option value="other">Other</option>
+                </select>
+                
+                <select id="statusFilter">
+                    <option value="">All Status</option>
+                    <option value="pending">Pending</option>
+                    <option value="approved">Approved</option>
+                    <option value="resolved">Resolved</option>
+                    <option value="rejected">Rejected</option>
+                    <option value="invalid">Invalid</option>
+                </select>
+            </div>
+            
+            <div id="reportsList" class="reports-list">
+                <div class="loading">Loading reports...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal">
+        <div class="modal-content">
+            <div class="success-icon">✅</div>
+            <h3>Report Submitted Successfully!</h3>
+            <p>Your report has been submitted and will be reviewed by our team.</p>
+            <button id="closeModal" class="btn-primary">Close</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

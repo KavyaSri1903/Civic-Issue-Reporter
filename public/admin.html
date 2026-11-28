@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Civic Issue Reporter</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="admin-body">
+    <div class="container">
+        <header class="header admin-header">
+            <h1>🛠️ AI-Powered Admin Dashboard</h1>
+            <div class="header-actions">
+                <a href="/" class="btn-secondary">← Back to Citizen Portal</a>
+                <div class="stats">
+                    <span id="totalReports" class="stat-badge">0 Total</span>
+                    <span id="pendingReports" class="stat-badge pending">0 Pending</span>
+                    <span id="flaggedReports" class="stat-badge flagged">0 AI Flagged</span>
+                    <span id="criticalReports" class="stat-badge critical">0 Critical</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Filter & Controls -->
+        <div class="admin-controls">
+            <div class="filter-section">
+                <h3>Filter & Search Reports</h3>
+                <div class="filter-grid">
+                    <select id="adminCategoryFilter">
+                        <option value="">All Categories</option>
+                        <option value="roads">🛣️ Roads & Transportation</option>
+                        <option value="water">💧 Water Supply</option>
+                        <option value="electricity">⚡ Electricity</option>
+                        <option value="garbage">🗑️ Garbage Collection</option>
+                        <option value="streetlights">💡 Street Lights</option>
+                        <option value="drainage">🌊 Drainage & Sewerage</option>
+                        <option value="parks">🏞️ Parks & Recreation</option>
+                        <option value="safety">🛡️ Public Safety</option>
+                        <option value="other">📋 Other</option>
+                    </select>
+                    <select id="adminStatusFilter">
+                        <option value="">All Status</option>
+                        <option value="pending">⏳ Pending</option>
+                        <option value="ai_flagged">🤖 AI Flagged</option>
+                        <option value="approved">✅ Approved</option>
+                        <option value="resolved">🎉 Resolved</option>
+                        <option value="rejected">❌ Rejected</option>
+                        <option value="invalid">🚫 Invalid</option>
+                    </select>
+                    <select id="adminSeverityFilter">
+                        <option value="">All Severity</option>
+                        <option value="critical">🔴 Critical</option>
+                        <option value="moderate">🟡 Moderate</option>
+                        <option value="minor">🟢 Minor</option>
+                    </select>
+                    <button id="refreshBtn" class="btn-primary">🔄 Refresh</button>
+                </div>
+                <div class="quick-filters">
+                    <button class="quick-filter" data-filter="flagged">🚨 Need Review (AI Flagged)</button>
+                    <button class="quick-filter" data-filter="critical">🔥 Critical Issues</button>
+                    <button class="quick-filter" data-filter="duplicates">👥 Possible Duplicates</button>
+                    <button class="quick-filter" data-filter="low-trust">⚠️ Low Trust Citizens</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reports List -->
+        <div class="admin-reports-section">
+            <div id="adminReportsList" class="admin-reports-list">
+                <div class="loading">Loading reports...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div id="aiAnalysisModal" class="modal">
+        <div class="modal-content large-modal">
+            <h3>🤖 AI Analysis Details</h3>
+            <div id="aiAnalysisContent"></div>
+            <div class="modal-actions">
+                <button id="closeAiAnalysis" class="btn-secondary">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="invalidModal" class="modal">
+        <div class="modal-content">
+            <h3>Mark Report as Invalid</h3>
+            <textarea id="invalidReason" rows="3" placeholder="Enter reason..." required></textarea>
+            <div class="modal-actions">
+                <button id="confirmInvalid" class="btn-danger">Mark Invalid</button>
+                <button id="cancelInvalid" class="btn-secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="actionModal" class="modal">
+        <div class="modal-content">
+            <h3 id="actionTitle">Confirm Action</h3>
+            <p id="actionMessage">Are you sure you want to perform this action?</p>
+            <div id="reputationInfo"></div>
+            <div class="modal-actions">
+                <button id="confirmAction" class="btn-primary">Confirm</button>
+                <button id="cancelAction" class="btn-secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="notesModal" class="modal">
+        <div class="modal-content">
+            <h3>Add Admin Notes</h3>
+            <textarea id="adminNotes" rows="4" placeholder="Add notes about this report..."></textarea>
+            <div class="modal-actions">
+                <button id="saveNotes" class="btn-primary">Save Notes</button>
+                <button id="cancelNotes" class="btn-secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="admin.js"></script>
+    <script>
+        // -----------------------------
+        // Event Listeners
+        // -----------------------------
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('refreshBtn').addEventListener('click', loadAdminReports);
+
+            document.querySelectorAll('.quick-filter').forEach(btn => {
+                btn.addEventListener('click', (e) => applyQuickFilter(e.target.dataset.filter));
+            });
+
+            document.getElementById('saveNotes').addEventListener('click', handleSaveNotes);
+            document.getElementById('cancelNotes').addEventListener('click', closeNotesModal);
+            document.getElementById('confirmInvalid').addEventListener('click', handleInvalidConfirm);
+            document.getElementById('cancelInvalid').addEventListener('click', closeInvalidModal);
+            document.getElementById('confirmAction').addEventListener('click', handleActionConfirm);
+            document.getElementById('cancelAction').addEventListener('click', closeActionModal);
+            document.getElementById('closeAiAnalysis').addEventListener('click', closeAiAnalysisModal);
+
+            // Close modals on outside click
+            window.addEventListener('click', (e) => {
+                ['invalidModal','actionModal','aiAnalysisModal','notesModal'].forEach(id => {
+                    const modal = document.getElementById(id);
+                    if(e.target === modal) modal.style.display='none';
+                });
+            });
+        });
+
+        // -----------------------------
+        // Placeholder JS Functions
+        // -----------------------------
+        function loadAdminReports() { /* ... fetch reports and render ... */ }
+        function applyQuickFilter(filterType) { /* ... quick filter logic ... */ }
+        function handleSaveNotes() { /* ... save notes ... */ }
+        function handleInvalidConfirm() { /* ... mark invalid ... */ }
+        function handleActionConfirm() { /* ... update status ... */ }
+        function closeNotesModal() { /* ... */ }
+        function closeInvalidModal() { /* ... */ }
+        function closeActionModal() { /* ... */ }
+        function closeAiAnalysisModal() { /* ... */ }
+    </script>
+</body>
+</html>
